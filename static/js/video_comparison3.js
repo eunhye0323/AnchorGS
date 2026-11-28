@@ -76,12 +76,14 @@
     }
 
     function start() {
-      if (started || !video.videoWidth) return;
+      if (!video.videoWidth) return;
+      var w = video.videoWidth / 3, h = video.videoHeight;
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }   // a switched source (.cmp-tabs) may differ in size
+      if (started) return;
       started = true;
-      canvas.width = video.videoWidth / 3;
-      canvas.height = video.videoHeight;
       draw();
     }
+    video.addEventListener('loadedmetadata', start);
     video.addEventListener('loadeddata', start);
     video.addEventListener('play', start);
     setCuts(cut.left, cut.right);

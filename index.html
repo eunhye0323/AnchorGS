@@ -137,54 +137,146 @@
 <!-- ===================== QUANTITATIVE RESULTS ===================== -->
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Quantitative Results (5 input views)</h2>
-    <p class="fig-label">
-      Reconstruction Quality
-      <span class="metric-note">Chamfer Distance (cm), F-Score (%, within 5 cm), Normal Consistency (%)</span>
-    </p>
+    <h2 class="title is-3 has-text-centered" id="quantitative-results">Quantitative Results</h2>
+    <p class="caption" id="rank-legend">Top three results per dataset and metric: <span class="rank-first">first</span>, <span class="rank-second">second</span> and <span class="rank-third">third</span>.</p>
     <div class="table-container">
-      <table class="table results-table">
-        <colgroup><col class="c-label"><col span="3" class="c-grp"><col span="3" class="c-grp"><col span="3" class="c-grp c-ours"></colgroup>
+      <table class="table results-table" aria-labelledby="quantitative-results" aria-describedby="rank-legend results-note">
+        <caption id="results-note">
+          GuidedVD reconstruction metrics are from G4Splat (Table 1). We follow the experimental setup of Ni et al. (2026), using the same datasets and metrics for the 5-view and 9-view settings.
+        </caption>
+        <colgroup span="2"></colgroup>
+        <colgroup span="3"></colgroup>
+        <colgroup span="3"></colgroup>
         <thead>
-          <tr><th rowspan="2">Method</th><th colspan="3">ScanNet++ (6 scenes)</th><th colspan="3">Replica (6 scenes)</th><th colspan="3" class="th-ours">All (12 scenes)</th></tr>
           <tr>
-            <th>CD&darr;</th><th>F-Score&uarr;</th><th>NC&uarr;</th>
-            <th>CD&darr;</th><th>F-Score&uarr;</th><th>NC&uarr;</th>
-            <th>CD&darr;</th><th>F-Score&uarr;</th><th>NC&uarr;</th>
+            <th scope="col" rowspan="2">Dataset<br>(# of Scenes)</th>
+            <th scope="col" rowspan="2">Method</th>
+            <th scope="colgroup" colspan="3">Reconstruction</th>
+            <th scope="colgroup" colspan="3">Rendering</th>
+          </tr>
+          <tr>
+            <th scope="col" title="Chamfer Distance (cm)">CD &darr;</th>
+            <th scope="col" title="F-Score within 5 cm (%)">F-Score &uarr;</th>
+            <th scope="col" title="Normal Consistency (%)">NC &uarr;</th>
+            <th scope="col">PSNR &uarr;</th>
+            <th scope="col">SSIM &uarr;</th>
+            <th scope="col">LPIPS &darr;</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>2DGS</td><td>12.98</td><td>62.22</td><td>61.04</td><td>10.11</td><td>61.60</td><td>64.36</td><td>11.55</td><td>61.91</td><td>62.70</td></tr>
-          <tr><td>MAtCha</td><td>12.08</td><td>63.12</td><td>75.61</td><td>9.96</td><td>63.14</td><td>82.17</td><td>11.02</td><td>63.13</td><td>78.89</td></tr>
-          <tr><td>G4Splat</td><td>7.25</td><td>62.89</td><td>77.00</td><td>6.16</td><td>68.43</td><td><b>85.96</b></td><td>6.71</td><td>65.66</td><td>81.48</td></tr>
-          <tr class="row-ours"><td><b>AnchorGS (ours)</b></td><td><b>6.18</b></td><td><b>68.19</b></td><td><b>78.33</b></td><td><b>5.89</b></td><td><b>68.58</b></td><td><b>85.96</b></td><td><b>6.04</b></td><td><b>68.39</b></td><td><b>82.15</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fig-label">
-      Rendering Quality
-      <span class="metric-note">PSNR, SSIM, LPIPS</span>
-    </p>
-    <div class="table-container">
-      <table class="table results-table">
-        <colgroup><col class="c-label"><col span="3" class="c-grp"><col span="3" class="c-grp"><col span="3" class="c-grp c-ours"></colgroup>
-        <thead>
-          <tr><th rowspan="2">Method</th><th colspan="3">ScanNet++ (6 scenes)</th><th colspan="3">Replica (6 scenes)</th><th colspan="3" class="th-ours">All (12 scenes)</th></tr>
           <tr>
-            <th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th>
-            <th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th>
-            <th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th>
+            <th scope="rowgroup" rowspan="3">Replica (8)</th>
+            <th scope="row">GuidedVD</th>
+            <td><span class="rank-third">27.87</span></td>
+            <td><span class="rank-third">17.29</span></td>
+            <td><span class="rank-third">61.64</span></td>
+            <td><span class="rank-third">22.79</span></td>
+            <td><span class="rank-third">0.834</span></td>
+            <td><span class="rank-third">0.246</span></td>
           </tr>
-        </thead>
+          <tr>
+            <th scope="row">G4Splat</th>
+            <td><span class="rank-second">6.47</span></td>
+            <td><span class="rank-second">66.94</span></td>
+            <td><span class="rank-second">84.92</span></td>
+            <td><span class="rank-second">24.25</span></td>
+            <td><span class="rank-second">0.851</span></td>
+            <td><span class="rank-second">0.192</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ours</th>
+            <td><span class="rank-first">5.47</span></td>
+            <td><span class="rank-first">70.20</span></td>
+            <td><span class="rank-first">85.41</span></td>
+            <td><span class="rank-first">24.61</span></td>
+            <td><span class="rank-first">0.860</span></td>
+            <td><span class="rank-first">0.191</span></td>
+          </tr>
+        </tbody>
         <tbody>
-          <tr><td>2DGS</td><td>13.66</td><td>0.671</td><td>0.377</td><td>17.87</td><td>0.765</td><td>0.234</td><td>15.76</td><td>0.718</td><td>0.305</td></tr>
-          <tr><td>MAtCha</td><td>13.53</td><td>0.676</td><td>0.352</td><td>17.54</td><td>0.772</td><td>0.217</td><td>15.54</td><td>0.724</td><td>0.285</td></tr>
-          <tr><td>G4Splat</td><td><b>18.70</b></td><td>0.798</td><td>0.303</td><td>24.51</td><td>0.854</td><td><b>0.184</b></td><td>21.61</td><td>0.826</td><td><b>0.244</b></td></tr>
-          <tr class="row-ours"><td><b>AnchorGS (ours)</b></td><td><b>18.70</b></td><td><b>0.799</b></td><td><b>0.302</b></td><td><b>24.63</b></td><td><b>0.855</b></td><td>0.185</td><td><b>21.67</b></td><td><b>0.827</b></td><td><b>0.244</b></td></tr>
+          <tr>
+            <th scope="rowgroup" rowspan="3">ScanNet++ (6)</th>
+            <th scope="row">GuidedVD</th>
+            <td><span class="rank-third">25.35</span></td>
+            <td><span class="rank-third">16.67</span></td>
+            <td><span class="rank-third">60.48</span></td>
+            <td><span class="rank-third">17.97</span></td>
+            <td><span class="rank-second">0.807</span></td>
+            <td><span class="rank-third">0.328</span></td>
+          </tr>
+          <tr>
+            <th scope="row">G4Splat</th>
+            <td><span class="rank-second">7.25</span></td>
+            <td><span class="rank-second">62.89</span></td>
+            <td><span class="rank-second">77.00</span></td>
+            <td><span class="rank-second">18.70</span></td>
+            <td><span class="rank-third">0.798</span></td>
+            <td><span class="rank-second">0.303</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ours</th>
+            <td><span class="rank-first">6.68</span></td>
+            <td><span class="rank-first">68.79</span></td>
+            <td><span class="rank-first">77.53</span></td>
+            <td><span class="rank-first">19.68</span></td>
+            <td><span class="rank-first">0.818</span></td>
+            <td><span class="rank-first">0.292</span></td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <th scope="rowgroup" rowspan="3">Deep Blending (3)</th>
+            <th scope="row">GuidedVD</th>
+            <td><span class="rank-third">43.28</span></td>
+            <td><span class="rank-third">15.95</span></td>
+            <td><span class="rank-third">59.21</span></td>
+            <td><span class="rank-third">16.73</span></td>
+            <td><span class="rank-second">0.649</span></td>
+            <td><span class="rank-third">0.472</span></td>
+          </tr>
+          <tr>
+            <th scope="row">G4Splat</th>
+            <td><span class="rank-second">21.41</span></td>
+            <td><span class="rank-second">26.09</span></td>
+            <td><span class="rank-first">72.04</span></td>
+            <td><span class="rank-second">17.01</span></td>
+            <td><span class="rank-third">0.640</span></td>
+            <td><span class="rank-second">0.438</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ours</th>
+            <td><span class="rank-first">18.67</span></td>
+            <td><span class="rank-first">32.41</span></td>
+            <td><span class="rank-second">71.50</span></td>
+            <td><span class="rank-first">18.30</span></td>
+            <td><span class="rank-first">0.676</span></td>
+            <td><span class="rank-first">0.419</span></td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <th scope="rowgroup" rowspan="3">Mip-NeRF360 (9)</th>
+            <th scope="row">GuidedVD</th>
+            <td class="metrics-unavailable" rowspan="3" colspan="3">No GT Mesh</td>
+            <td><span class="rank-second">17.46</span></td>
+            <td><span class="rank-second">0.462</span></td>
+            <td><span class="rank-second">0.435</span></td>
+          </tr>
+          <tr>
+            <th scope="row">G4Splat</th>
+            <td><span class="rank-third">16.98</span></td>
+            <td><span class="rank-second">0.462</span></td>
+            <td><span class="rank-third">0.452</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ours</th>
+            <td><span class="rank-first">18.28</span></td>
+            <td><span class="rank-first">0.494</span></td>
+            <td><span class="rank-first">0.391</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="caption caption--note mt-3"><b>Bold</b> indicates the best result for each metric.</p>
   </div>
 </section>
 
@@ -201,6 +293,28 @@
         </div>
         <div class="video-compare-container"><span class="cmp-label cmp-left">G4Splat</span><span class="cmp-label cmp-right">AnchorGS</span><video class="video" loop muted playsinline preload="none" onplay="resizeAndPlay(this)"><source src="./static/videos/realigngs/replica_scan1_color_G4_vs_Vfull_center360.mp4" type="video/mp4"></video><canvas class="videoMerge"></canvas></div>
         <p class="has-text-centered video-caption">360 degree render video</p>
+      </div>
+    <h3 class="title is-5 has-text-centered mt-6">Mip-NeRF 360 (9 input views)</h3>
+      <div class="cmp-switch">
+        <div class="buttons has-addons is-centered cmp-tabs" role="group" aria-label="Choose the Mip-NeRF 360 scene">
+          <button type="button" class="button is-small is-selected" aria-pressed="true" data-src="./static/videos/realigngs/mipnerf360_bicycle_gvd_g4_ours.mp4">Bicycle</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_flowers_gvd_g4_ours.mp4">Flowers</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_garden_gvd_g4_ours.mp4">Garden</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_stump_gvd_g4_ours.mp4">Stump</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_treehill_gvd_g4_ours.mp4">Treehill</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_bonsai_gvd_g4_ours.mp4">Bonsai</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_counter_gvd_g4_ours.mp4">Counter</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_kitchen_gvd_g4_ours.mp4">Kitchen</button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_room_gvd_g4_ours.mp4">Room</button>
+        </div>
+        <div class="video-compare3 video-compare3--natural">
+          <video class="video" loop muted playsinline preload="none"><source src="./static/videos/realigngs/mipnerf360_bicycle_gvd_g4_ours.mp4" type="video/mp4"></video>
+          <canvas class="videoMerge3" width="960" height="638"></canvas>
+          <span class="cmp3-label cmp3-label--left">GuidedVD</span><span class="cmp3-label cmp3-label--middle">G4Splat</span><span class="cmp3-label cmp3-label--right">Ours</span>
+          <button type="button" class="cmp3-handle" data-handle="left" aria-label="Move the GuidedVD / G4Splat boundary"></button>
+          <button type="button" class="cmp3-handle" data-handle="right" aria-label="Move the G4Splat / Ours boundary"></button>
+        </div>
+        <p class="has-text-centered video-caption">Rendered RGB along the test-view orbit. Drag the two handles, or press on the video, to move the boundaries.</p>
       </div>
   </div>
 </section>

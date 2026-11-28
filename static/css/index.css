@@ -40,7 +40,7 @@ body { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
   box-shadow: 0 2px 10px rgba(0,0,0,0.12);
 }
 
-/* Results table: booktabs-style rules, method groups separated, our columns tinted */
+/* Dataset-level averages */
 .table-container {               /* centred when it fits, scrolls when wider than the page */
   display: block;
   max-width: 100%;
@@ -72,7 +72,7 @@ body { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
   color: #363636;
   border-bottom: 1px solid #b5b5b5;
 }
-.results-table thead tr:first-child th[colspan] {   /* method names over their metric columns */
+.results-table thead tr:first-child th[colspan] {
   font-size: 0.92rem;
   border-bottom: 1px solid #b5b5b5;
 }
@@ -84,13 +84,22 @@ body { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
 }
 .results-table thead tr:only-child th,
 .results-table thead th[rowspan] { border-bottom: 1.5px solid #363636; }
-.results-table tbody tr:hover td { background: rgba(50, 115, 220, 0.04); }
-.results-table tbody + tbody tr:first-child td { border-top: 1.5px solid #363636; }   /* mean rows */
-.results-table td b { color: #111; }
-.results-table col.c-grp { border-left: 1px solid #dbdbdb; }
-.results-table col.c-ours { background: rgba(50, 115, 220, 0.07); }
-.results-table th.th-ours { color: #3273dc; }
-.results-table tr.row-ours td { background: rgba(50, 115, 220, 0.07); font-weight: 600; }
+.results-table tbody tr:hover td:not(.metrics-unavailable) { background: rgba(50, 115, 220, 0.04); }
+.results-table td.metrics-unavailable { color: #5e6670; font-size: 0.95em; }
+.results-table tbody + tbody tr:first-child > * { border-top: 1px solid #b5b5b5; }
+.results-table tbody th { font-weight: 500; }
+.results-table caption {
+  caption-side: bottom;
+  padding-top: 0.35rem;
+  text-align: left;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #626262;
+}
+.rank-first, .rank-second, .rank-third { color: #242424; padding: 0.05em 0.22em; }
+.rank-first { background: #ffcccc; }
+.rank-second { background: #ffe5cc; }
+.rank-third { background: #fff2a3; }
 
 @media screen and (max-width: 768px) {
   .results-table { font-size: 0.72rem; }
@@ -154,6 +163,7 @@ body { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
   width: 100%; height: auto; display: block; aspect-ratio: 960 / 544;
   border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); background: #fff; cursor: col-resize;
 }
+.video-compare3--natural .videoMerge3 { aspect-ratio: auto; background: #000; }   /* shape = the canvas's own size, set from each video */
 .cmp3-handle {
   position: absolute; top: 0; bottom: 0; width: 28px; margin-left: -14px; padding: 0;
   border: 0; background: transparent; cursor: col-resize; z-index: 6; touch-action: none;
