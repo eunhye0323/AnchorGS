@@ -37,7 +37,7 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span style="color:#3273dc">AnchorGS</span>:<br>Real-View-Guided Depth Refinement for Sparse-View Gaussian Splatting with a Generative Prior</h1>
+          <h1 class="title is-1 publication-title"><span style="color:#3273dc">AnchorGS</span>:<br>Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</h1>
           <h2 class="subtitle is-4">M.S. Thesis Research</h2>
 
           <div class="is-size-5 publication-authors">
@@ -73,11 +73,8 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Recent sparse-view Gaussian Splatting methods supplement limited input observations with pseudo-views synthesized by generative models. However, inaccurate geometric supervision can degrade surface reconstruction. In particular, G4Splat iteratively refines depth estimates from real and generated views using shared planar constraints to improve reconstruction and novel view synthesis quality. Although the resulting surfaces may appear flat and visually plausible, their positions or orientations can differ from the ground truth. These refined depths guide both depth supervision and Gaussian initialization, allowing geometric errors to persist in the reconstructed surfaces and influence subsequent reconstruction rounds.
-          </p>
-          <p>
-            We propose <b>AnchorGS</b>, a real-view-guided depth refinement method that maintains real-view chart depths as a geometric reference across reconstruction rounds. For real views, AnchorGS applies a scale-invariant log-depth loss to the chart depths before plane refinement, maintaining supervision on relative depth structure while allowing per-view multiplicative scale differences. 
-            For generated views, planes are fitted using only 3D points obtained from real-view chart depths. For each pixel in a generated-view plane mask, a ray is cast from the camera through the pixel, and the depth at which it intersects the fitted plane becomes the depth target. These targets are used for depth supervision when the real-view 3D points lie sufficiently close to the fitted plane. The same depths also determine the initial 3D positions of Gaussians, when the points fit the plane more closely than required for depth supervision.
+            Sparse-view Gaussian splatting struggles to reconstruct the geometry and appearance of surfaces that are insufficiently observed in the input views. Recent methods address this limitation by using pseudo-views synthesized by generative models as additional supervision. However, these pseudo-views may contain objects or background elements absent from the scene, or they may depict the same structure inconsistently across viewpoints. Such errors can degrade the visual quality of synthesized views and affect the depth estimates derived from them. Using these estimates for Gaussian initialization can place Gaussians at incorrect locations, and using the same estimates for depth supervision can reinforce the resulting geometric errors during optimization.
+            We propose <b>AnchorGS</b>, a method that guides novel-view synthesis using real input views and reconstructs surfaces by selecting, at the pixel level, which depth estimates from the synthesized views to use for Gaussian initialization and optimization.
           </p>
         </div>
       </div>
