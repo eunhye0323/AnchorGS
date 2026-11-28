@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AnchorGS: Real-View-Guided Depth Refinement for Sparse-View Gaussian Splatting with a Generative Prior</title>
+  <title>AnchorGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</title>
   <meta name="description" content="AnchorGS keeps the geometry reference of a generative sparse-view reconstruction loop (G4Splat) on the real input views in every round: a non-decaying scale-invariant anchor on the real-view chart depth, and generated-view plane targets traced from planes fitted to real-view points.">
   <meta name="author" content="Eunhye Choi">
   <meta name="keywords" content="2D Gaussian Splatting, sparse view, surface reconstruction, scale-invariant depth, plane prior, G4Splat, See3D">
 
   <!-- Open Graph / social preview -->
-  <meta property="og:title" content="AnchorGS: Real-View-Guided Depth Refinement for Sparse-View Gaussian Splatting with a Generative Prior">
+  <meta property="og:title" content="AnchorGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting">
   <meta property="og:description" content="Generated-view depth targets traced from real-view planes and a persistent scale-invariant real-view anchor, in every round of a generative sparse-view reconstruction loop.">
   <meta property="og:image" content="./static/images/anchorgs_teaser_replica2.jpg">
   <meta property="og:type" content="website">
@@ -292,7 +292,7 @@
           <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/replica_scan1_mesh_gray_G4_vs_Vfull_center360.mp4">Extracted mesh</button>
         </div>
         <div class="video-compare-container"><span class="cmp-label cmp-left">G4Splat</span><span class="cmp-label cmp-right">AnchorGS</span><video class="video" loop muted playsinline preload="none" onplay="resizeAndPlay(this)"><source src="./static/videos/realigngs/replica_scan1_color_G4_vs_Vfull_center360.mp4" type="video/mp4"></video><canvas class="videoMerge"></canvas></div>
-        <p class="has-text-centered video-caption">360 degree render video</p>
+        <p class="has-text-centered video-caption"></p>
       </div>
     <h3 class="title is-5 has-text-centered mt-6">Mip-NeRF 360 (9 input views)</h3>
       <div class="cmp-switch">
@@ -314,7 +314,7 @@
           <button type="button" class="cmp3-handle" data-handle="left" aria-label="Move the GuidedVD / G4Splat boundary"></button>
           <button type="button" class="cmp3-handle" data-handle="right" aria-label="Move the G4Splat / Ours boundary"></button>
         </div>
-        <p class="has-text-centered video-caption">Rendered RGB along the test-view orbit. Drag the two handles, or press on the video, to move the boundaries.</p>
+        <p class="has-text-centered video-caption">Drag the two handles, or press on the video, to move the boundaries.</p>
       </div>
   </div>
 </section>
