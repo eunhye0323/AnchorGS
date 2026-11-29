@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WarpPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</title>
-  <meta name="description" content="WarpPinGS keeps the geometry reference of a generative sparse-view reconstruction loop (G4Splat) on the real input views in every round: a non-decaying scale-invariant anchor on the real-view chart depth, and generated-view plane targets traced from planes fitted to real-view points.">
+  <title>WarPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</title>
+  <meta name="description" content="WarPinGS keeps the geometry reference of a generative sparse-view reconstruction loop (G4Splat) on the real input views in every round: a non-decaying scale-invariant anchor on the real-view chart depth, and generated-view plane targets traced from planes fitted to real-view points.">
   <meta name="author" content="Eunhye Choi">
   <meta name="keywords" content="2D Gaussian Splatting, sparse view, surface reconstruction, scale-invariant depth, plane prior, G4Splat, See3D">
 
   <!-- Open Graph / social preview -->
-  <meta property="og:title" content="WarpPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting">
+  <meta property="og:title" content="WarPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting">
   <meta property="og:description" content="Generated-view depth targets traced from real-view planes and a persistent scale-invariant real-view anchor, in every round of a generative sparse-view reconstruction loop.">
   <meta property="og:image" content="./static/images/anchorgs_teaser_replica2.jpg">
   <meta property="og:type" content="website">
@@ -37,7 +37,7 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span style="color:#3273dc">WarpPinGS</span>:<br>Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</h1>
+          <h1 class="title is-1 publication-title"><span style="color:#3273dc">WarPinGS</span>:<br>Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</h1>
           <h2 class="subtitle is-4">M.S. Thesis Research</h2>
 
           <div class="is-size-5 publication-authors">
@@ -55,7 +55,7 @@
 <!-- ===================== TEASER ===================== -->
 <section class="hero teaser">
   <div class="teaser-wide">
-    <img src="./static/images/teaser_replica_scan2_img30.png" alt="Replica scan2, held-out test view from 5 input views: rendered RGB (top), depth (middle) and extracted mesh (bottom) of 2DGS, MAtCha, G4Splat, WarpPinGS and GT" class="teaser-img">
+    <img src="./static/images/teaser_replica_scan2_img30.png" alt="Replica scan2, held-out test view from 5 input views: rendered RGB (top), depth (middle) and extracted mesh (bottom) of 2DGS, MAtCha, G4Splat, WarPinGS and GT" class="teaser-img">
   </div>
   <div class="container is-max-desktop">
     <div class="hero-body pt-3">
@@ -74,7 +74,7 @@
         <div class="content has-text-justified">
           <p>
             Sparse-view Gaussian splatting struggles to reconstruct the geometry and appearance of surfaces that are insufficiently observed in the input views. Recent methods address this limitation by using pseudo-views synthesized by generative models as additional supervision. However, these pseudo-views may contain objects or background elements absent from the scene, or they may depict the same structure inconsistently across viewpoints. Such errors can degrade the visual quality of synthesized views and affect the depth estimates derived from them. Using these estimates for Gaussian initialization can place Gaussians at incorrect locations, and using the same estimates for depth supervision can reinforce the resulting geometric errors during optimization.
-            We propose <b>WarpPinGS</b>, a method that guides novel-view synthesis using real input views and reconstructs surfaces by selecting, at the pixel level, which depth estimates from the synthesized views to use for Gaussian initialization and optimization.
+            We propose <b>WarPinGS</b>, a method that guides novel-view synthesis using real input views and reconstructs surfaces by selecting, at the pixel level, which depth estimates from the synthesized views to use for Gaussian initialization and optimization.
           </p>
         </div>
       </div>
@@ -90,12 +90,12 @@
         <h2 class="title is-3">Method</h2>
         <div class="content has-text-justified">
           <p>
-            WarpPinGS builds on G4Splat's pipeline of Gaussian optimization and view generation. 
+            WarPinGS builds on G4Splat's pipeline of Gaussian optimization and view generation. 
           </p>
 
           <h4 class="title is-5 mt-5">1. Persistent real-view depth supervision</h4>
           <p>
-            G4Splat progressively reduces the weight of its depth loss on real views. WarpPinGS instead applies a constant-weight, scale-invariant log-depth loss to the chart depth before plane refinement:
+            G4Splat progressively reduces the weight of its depth loss on real views. WarPinGS instead applies a constant-weight, scale-invariant log-depth loss to the chart depth before plane refinement:
           </p>
           <p class="has-text-centered">
             \[ \mathcal{L}_{\mathrm{real}} = \frac{\lambda_{\mathrm{SI}}}{2}\, \operatorname{Var}_{u}\!\left[ \log \hat D(u) - \log D_{\mathrm{raw}}(u) \right], \qquad \lambda_{\mathrm{SI}} = 20. \]
@@ -289,7 +289,7 @@
           <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/replica_scan1_normal_G4_vs_Vfull_center360.mp4">Rendered normal</button>
           <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/replica_scan1_mesh_gray_G4_vs_Vfull_center360.mp4">Extracted mesh</button>
         </div>
-        <div class="video-compare-container"><span class="cmp-label cmp-left">G4Splat</span><span class="cmp-label cmp-right">WarpPinGS</span><video class="video" loop muted playsinline preload="none" onplay="resizeAndPlay(this)"><source src="./static/videos/realigngs/replica_scan1_color_G4_vs_Vfull_center360.mp4" type="video/mp4"></video><canvas class="videoMerge"></canvas></div>
+        <div class="video-compare-container"><span class="cmp-label cmp-left">G4Splat</span><span class="cmp-label cmp-right">WarPinGS</span><video class="video" loop muted playsinline preload="none" onplay="resizeAndPlay(this)"><source src="./static/videos/realigngs/replica_scan1_color_G4_vs_Vfull_center360.mp4" type="video/mp4"></video><canvas class="videoMerge"></canvas></div>
         <p class="has-text-centered video-caption"></p>
       </div>
     -->
@@ -331,7 +331,7 @@
       </div>
       <div class="buttons has-addons is-centered cmp-tabs pc-methods" role="group" aria-label="Choose the method">
         <button type="button" class="button is-small" aria-pressed="false" data-cloud="g4splat">G4Splat</button>
-        <button type="button" class="button is-small is-selected" aria-pressed="true" data-cloud="retracegs">WarpPinGS (ours)</button>
+        <button type="button" class="button is-small is-selected" aria-pressed="true" data-cloud="retracegs">WarPinGS (ours)</button>
         <button type="button" class="button is-small" aria-pressed="false" data-cloud="gt">GT</button>
       </div>
       <div class="pc-canvas-wrap"><canvas class="pc-canvas"></canvas><div class="pc-status">Loading …</div></div>
@@ -372,7 +372,7 @@
       </div>
       <div class="buttons has-addons is-centered cmp-tabs gs-methods" role="group" aria-label="Choose the method">
         <button type="button" class="button is-small" aria-pressed="false" data-cloud="g4splat">G4Splat</button>
-        <button type="button" class="button is-small is-selected" aria-pressed="true" data-cloud="retracegs">WarpPinGS (ours)</button>
+        <button type="button" class="button is-small is-selected" aria-pressed="true" data-cloud="retracegs">WarPinGS (ours)</button>
       </div>
       <div class="gs-canvas-wrap">
         <div class="gs-root"></div>
@@ -408,7 +408,7 @@
   <div class="container is-max-desktop content">
     <h2 class="title is-3">BibTeX</h2>
     <pre><code>@misc{choi2026anchorgs,
-  title   = {WarpPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting},
+  title   = {WarPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting},
   author  = {Choi, Eunhye},
   year    = {2026},
   note    = {M.S. thesis research, School of Computing, KAIST.}
