@@ -55,7 +55,7 @@
 <!-- ===================== TEASER ===================== -->
 <section class="hero teaser">
   <div class="teaser-wide">
-    <img src="./static/images/anchorgs_teaser_replica2.jpg" alt="Replica scan2, held-out test view from 5 input views: rendered RGB (top), depth (middle) and extracted mesh (bottom) of 2DGS, MAtCha, G4Splat, AnchorGS and GT" class="teaser-img">
+    <img src="./static/images/teaser_replica_scan2_img30.png" alt="Replica scan2, held-out test view from 5 input views: rendered RGB (top), depth (middle) and extracted mesh (bottom) of 2DGS, MAtCha, G4Splat, AnchorGS and GT" class="teaser-img">
   </div>
   <div class="container is-max-desktop">
     <div class="hero-body pt-3">
@@ -318,6 +318,7 @@
 
 
 <!-- ===================== INTERACTIVE POINT CLOUDS ===================== -->
+<!--
 <section class="section" id="pointcloud">
   <div class="container is-max-desktop">
     <h3 class="title is-5 has-text-centered">Interactive point clouds</h3>
@@ -356,6 +357,7 @@
     </div>
   </div>
 </section>
+-->
 
 <!-- ===================== INTERACTIVE GAUSSIAN SPLATS ===================== -->
 <section class="section" id="splats">
@@ -404,7 +406,7 @@
   <div class="container is-max-desktop content">
     <h2 class="title is-3">BibTeX</h2>
     <pre><code>@misc{choi2026anchorgs,
-  title   = {AnchorGS: Real-View-Guided Depth Refinement for Sparse-View Gaussian Splatting with a Generative Prior},
+  title   = {AnchorGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting},
   author  = {Choi, Eunhye},
   year    = {2026},
   note    = {M.S. thesis research, School of Computing, KAIST.}
@@ -440,7 +442,7 @@
 <script src="./static/js/video_comparison3.js"></script>
 <script src="./static/js/index.js"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/", "@mkkellogg/gaussian-splats-3d": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js" } }</script>
-<script type="module" src="./static/js/pointcloud_viewer.js"></script>
+<!-- <script type="module" src="./static/js/pointcloud_viewer.js"></script> -->
 <script type="module" src="./static/js/splat_viewer.js"></script>
 </body>
 </html>
