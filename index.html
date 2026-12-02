@@ -139,7 +139,7 @@
     <div class="table-container">
       <table class="table results-table" aria-labelledby="quantitative-results" aria-describedby="rank-legend results-note">
         <caption id="results-note">
-          GuidedVD reconstruction metrics are from G4Splat (Table 1). We follow the experimental setup of Ni et al. (2026), using the same datasets and metrics for the 5-view and 9-view settings.
+          Reconstruction metrics of 2DGS and GuidedVD use meshes fused from their depth maps of the five training views with G4Splat's multi-resolution TSDF; MAtCha, G4Splat and Ours use their default adaptive tetrahedralization. We follow the experimental setup of Ni et al. (2026), using the same datasets and metrics for the 5-view and 9-view settings.
         </caption>
         <colgroup span="2"></colgroup>
         <colgroup span="3"></colgroup>
@@ -164,16 +164,16 @@
           <tr>
             <th scope="rowgroup" rowspan="5">Replica (8)</th>
             <th scope="row">2DGS</th>
-            <td><span class="rank-third">10.19</span></td>
-            <td>58.60</td>
-            <td>69.32</td>
+            <td>13.51</td>
+            <td>52.95</td>
+            <td>70.31</td>
             <td>18.70</td>
             <td>0.747</td>
             <td>0.303</td>
           </tr>
           <tr>
             <th scope="row">MAtCha</th>
-            <td>10.90</td>
+            <td><span class="rank-third">10.90</span></td>
             <td><span class="rank-third">61.61</span></td>
             <td><span class="rank-third">81.40</span></td>
             <td>18.02</td>
@@ -182,9 +182,9 @@
           </tr>
           <tr>
             <th scope="row">GuidedVD</th>
-            <td>27.87</td>
-            <td>17.29</td>
-            <td>61.64</td>
+            <td>19.80</td>
+            <td>22.14</td>
+            <td>66.30</td>
             <td><span class="rank-third">22.79</span></td>
             <td><span class="rank-third">0.834</span></td>
             <td>0.246</td>
@@ -212,17 +212,17 @@
           <tr>
             <th scope="rowgroup" rowspan="5">ScanNet++ (6)</th>
             <th scope="row">2DGS</th>
-            <td><span class="rank-third">10.56</span></td>
-            <td><span class="rank-second">63.45</span></td>
-            <td>66.97</td>
+            <td>13.88</td>
+            <td>61.23</td>
+            <td>67.18</td>
             <td>13.91</td>
             <td>0.661</td>
             <td>0.430</td>
           </tr>
           <tr>
             <th scope="row">MAtCha</th>
-            <td>12.08</td>
-            <td><span class="rank-third">63.12</span></td>
+            <td><span class="rank-third">12.08</span></td>
+            <td><span class="rank-second">63.12</span></td>
             <td><span class="rank-third">75.61</span></td>
             <td>13.53</td>
             <td>0.676</td>
@@ -230,9 +230,9 @@
           </tr>
           <tr>
             <th scope="row">GuidedVD</th>
-            <td>25.35</td>
-            <td>16.67</td>
-            <td>60.48</td>
+            <td>22.67</td>
+            <td>23.64</td>
+            <td>64.99</td>
             <td><span class="rank-third">17.97</span></td>
             <td><span class="rank-second">0.807</span></td>
             <td><span class="rank-third">0.328</span></td>
@@ -240,7 +240,7 @@
           <tr>
             <th scope="row">G4Splat</th>
             <td><span class="rank-second">7.25</span></td>
-            <td>62.89</td>
+            <td><span class="rank-third">62.89</span></td>
             <td><span class="rank-second">77.00</span></td>
             <td><span class="rank-second">18.70</span></td>
             <td><span class="rank-third">0.798</span></td>
@@ -260,17 +260,17 @@
           <tr>
             <th scope="rowgroup" rowspan="5">Deep Blending (3)</th>
             <th scope="row">2DGS</th>
-            <td><span class="rank-third">23.09</span></td>
-            <td><span class="rank-second">28.73</span></td>
-            <td>63.92</td>
+            <td>28.94</td>
+            <td>24.73</td>
+            <td>67.41</td>
             <td>14.75</td>
             <td>0.545</td>
             <td>0.513</td>
           </tr>
           <tr>
             <th scope="row">MAtCha</th>
-            <td>24.50</td>
-            <td><span class="rank-third">27.10</span></td>
+            <td><span class="rank-third">24.50</span></td>
+            <td><span class="rank-second">27.10</span></td>
             <td><span class="rank-third">70.85</span></td>
             <td>14.77</td>
             <td>0.560</td>
@@ -278,9 +278,9 @@
           </tr>
           <tr>
             <th scope="row">GuidedVD</th>
-            <td>43.28</td>
-            <td>15.95</td>
-            <td>59.21</td>
+            <td>45.46</td>
+            <td>11.86</td>
+            <td>60.83</td>
             <td><span class="rank-third">16.73</span></td>
             <td><span class="rank-second">0.649</span></td>
             <td>0.472</td>
@@ -288,7 +288,7 @@
           <tr>
             <th scope="row">G4Splat</th>
             <td><span class="rank-second">21.41</span></td>
-            <td>26.09</td>
+            <td><span class="rank-third">26.09</span></td>
             <td><span class="rank-second">72.04</span></td>
             <td><span class="rank-second">17.01</span></td>
             <td><span class="rank-third">0.640</span></td>
@@ -338,10 +338,10 @@
 </section>
 
 <!-- ===================== QUALITATIVE RESULTS ===================== -->
-<!--
 <section class="section" id="videos">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+    <!--
     <h3 class="title is-5 has-text-centered">Replica scan1 (5 input views)</h3>
       <div class="cmp-switch">
         <div class="buttons has-addons is-centered cmp-tabs" role="group" aria-label="Choose what the slider compares">
@@ -353,7 +353,7 @@
         <p class="has-text-centered video-caption"></p>
       </div>
     -->
-    <h3 class="title is-5 has-text-centered mt-6">Mip-NeRF 360 (9 input views)</h3>
+    <h3 class="title is-5 has-text-centered">Mip-NeRF 360 (9 input views)</h3>
       <div class="cmp-switch">
         <div class="buttons has-addons is-centered cmp-tabs" role="group" aria-label="Choose the Mip-NeRF 360 scene">
           <button type="button" class="button is-small is-selected" aria-pressed="true" data-src="./static/videos/realigngs/mipnerf360_bicycle_gvd_g4_ours.mp4">Bicycle</button>
