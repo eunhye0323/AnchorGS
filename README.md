@@ -1,2 +1,2 @@
-# warpinGS Project Page
-Project Page for warpinGS
+# WarpinGS Project Page
+Project Page for WarpinGS
