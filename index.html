@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WarPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</title>
-  <meta name="description" content="WarPinGS keeps the geometry reference of a generative sparse-view reconstruction loop (G4Splat) on the real input views in every round: a non-decaying scale-invariant anchor on the real-view chart depth, and generated-view plane targets traced from planes fitted to real-view points.">
+  <title>WarpinGS: Real-View-Guided Pseudo-View Generation and Supervision for Sparse-View Gaussian Splatting</title>
+  <meta name="description" content="WarpinGS keeps the geometry reference of a generative sparse-view reconstruction loop (G4Splat) on the real input views in every round: a non-decaying scale-invariant anchor on the real-view chart depth, and generated-view plane targets traced from planes fitted to real-view points.">
   <meta name="author" content="Eunhye Choi">
   <meta name="keywords" content="2D Gaussian Splatting, sparse view, surface reconstruction, scale-invariant depth, plane prior, G4Splat, See3D">
 
   <!-- Open Graph / social preview -->
-  <meta property="og:title" content="WarPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting">
+  <meta property="og:title" content="WarpinGS: Real-View-Guided Pseudo-View Generation and Supervision for Sparse-View Gaussian Splatting">
   <meta property="og:description" content="Generated-view depth targets traced from real-view planes and a persistent scale-invariant real-view anchor, in every round of a generative sparse-view reconstruction loop.">
   <meta property="og:image" content="./static/images/anchorgs_teaser_replica2.jpg">
   <meta property="og:type" content="website">
@@ -37,7 +37,7 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span style="color:#3273dc">WarPinGS</span>:<br>Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting</h1>
+          <h1 class="title is-1 publication-title"><span style="color:#3273dc">WarpinGS</span>:<br>Real-View-Guided Pseudo-View Generation and Supervision for Sparse-View Gaussian Splatting</h1>
           <h2 class="subtitle is-4">M.S. Thesis Research</h2>
 
           <div class="is-size-5 publication-authors">
@@ -55,7 +55,7 @@
 <!-- ===================== TEASER ===================== -->
 <section class="hero teaser">
   <div class="teaser-wide">
-    <img src="./static/images/teaser_replica_scan2_img30.png" alt="Replica scan2, held-out test view from 5 input views: rendered RGB (top), depth (middle) and extracted mesh (bottom) of 2DGS, MAtCha, G4Splat, WarPinGS and GT" class="teaser-img">
+    <img src="./static/images/teaser_replica_scan2_img23.png" alt="Comparison with baselines on Replica scan2, a held-out test view from 5 input views: rendered RGB (top), depth of the extracted mesh (middle) and the shaded mesh (bottom) of 2DGS, MAtCha, GuidedVD, G4Splat, ours and GT, with the window region boxed in red" class="teaser-img">
   </div>
   <div class="container is-max-desktop">
     <div class="hero-body pt-3">
@@ -74,7 +74,7 @@
         <div class="content has-text-justified">
           <p>
             Sparse-view Gaussian splatting struggles to reconstruct the geometry and appearance of surfaces that are insufficiently observed in the input views. Recent methods address this limitation by using pseudo-views synthesized by generative models as additional supervision. However, these pseudo-views may contain objects or background elements absent from the scene, or they may depict the same structure inconsistently across viewpoints. Such errors can degrade the visual quality of synthesized views and affect the depth estimates derived from them. Using these estimates for Gaussian initialization can place Gaussians at incorrect locations, and using the same estimates for depth supervision can reinforce the resulting geometric errors during optimization.
-            We propose <b>WarPinGS</b>, a method that guides novel-view synthesis using real input views and reconstructs surfaces by selecting, at the pixel level, which depth estimates from the synthesized views to use for Gaussian initialization and optimization.
+            We propose <b>WarPinGS</b>, a method that guides novel-view synthesis using real input view guidance and reconstructs surfaces by selecting, at the pixel level, which depth estimates from the synthesized views to use for Gaussian initialization and optimization.
           </p>
         </div>
       </div>
@@ -83,7 +83,7 @@
 </section>
 
 <!-- ===================== METHOD ===================== -->
-<section class="section">
+<!-- <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -129,7 +129,7 @@
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ===================== QUANTITATIVE RESULTS ===================== -->
 <section class="section">
@@ -162,14 +162,32 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="rowgroup" rowspan="3">Replica (8)</th>
+            <th scope="rowgroup" rowspan="5">Replica (8)</th>
+            <th scope="row">2DGS</th>
+            <td><span class="rank-third">10.19</span></td>
+            <td>58.60</td>
+            <td>69.32</td>
+            <td>18.70</td>
+            <td>0.747</td>
+            <td>0.303</td>
+          </tr>
+          <tr>
+            <th scope="row">MAtCha</th>
+            <td>10.90</td>
+            <td><span class="rank-third">61.61</span></td>
+            <td><span class="rank-third">81.40</span></td>
+            <td>18.02</td>
+            <td>0.765</td>
+            <td><span class="rank-third">0.222</span></td>
+          </tr>
+          <tr>
             <th scope="row">GuidedVD</th>
-            <td><span class="rank-third">27.87</span></td>
-            <td><span class="rank-third">17.29</span></td>
-            <td><span class="rank-third">61.64</span></td>
+            <td>27.87</td>
+            <td>17.29</td>
+            <td>61.64</td>
             <td><span class="rank-third">22.79</span></td>
             <td><span class="rank-third">0.834</span></td>
-            <td><span class="rank-third">0.246</span></td>
+            <td>0.246</td>
           </tr>
           <tr>
             <th scope="row">G4Splat</th>
@@ -192,11 +210,29 @@
         </tbody>
         <tbody>
           <tr>
-            <th scope="rowgroup" rowspan="3">ScanNet++ (6)</th>
+            <th scope="rowgroup" rowspan="5">ScanNet++ (6)</th>
+            <th scope="row">2DGS</th>
+            <td><span class="rank-third">10.56</span></td>
+            <td><span class="rank-second">63.45</span></td>
+            <td>66.97</td>
+            <td>13.91</td>
+            <td>0.661</td>
+            <td>0.430</td>
+          </tr>
+          <tr>
+            <th scope="row">MAtCha</th>
+            <td>12.08</td>
+            <td><span class="rank-third">63.12</span></td>
+            <td><span class="rank-third">75.61</span></td>
+            <td>13.53</td>
+            <td>0.676</td>
+            <td>0.352</td>
+          </tr>
+          <tr>
             <th scope="row">GuidedVD</th>
-            <td><span class="rank-third">25.35</span></td>
-            <td><span class="rank-third">16.67</span></td>
-            <td><span class="rank-third">60.48</span></td>
+            <td>25.35</td>
+            <td>16.67</td>
+            <td>60.48</td>
             <td><span class="rank-third">17.97</span></td>
             <td><span class="rank-second">0.807</span></td>
             <td><span class="rank-third">0.328</span></td>
@@ -204,7 +240,7 @@
           <tr>
             <th scope="row">G4Splat</th>
             <td><span class="rank-second">7.25</span></td>
-            <td><span class="rank-second">62.89</span></td>
+            <td>62.89</td>
             <td><span class="rank-second">77.00</span></td>
             <td><span class="rank-second">18.70</span></td>
             <td><span class="rank-third">0.798</span></td>
@@ -212,64 +248,88 @@
           </tr>
           <tr>
             <th scope="row">Ours</th>
-            <td><span class="rank-first">6.68</span></td>
-            <td><span class="rank-first">68.79</span></td>
-            <td><span class="rank-first">77.53</span></td>
-            <td><span class="rank-first">19.68</span></td>
+            <td><span class="rank-first">6.11</span></td>
+            <td><span class="rank-first">70.57</span></td>
+            <td><span class="rank-first">77.59</span></td>
+            <td><span class="rank-first">19.66</span></td>
             <td><span class="rank-first">0.818</span></td>
-            <td><span class="rank-first">0.292</span></td>
+            <td><span class="rank-first">0.291</span></td>
           </tr>
         </tbody>
         <tbody>
           <tr>
-            <th scope="rowgroup" rowspan="3">Deep Blending (3)</th>
+            <th scope="rowgroup" rowspan="5">Deep Blending (3)</th>
+            <th scope="row">2DGS</th>
+            <td><span class="rank-third">23.09</span></td>
+            <td><span class="rank-second">28.73</span></td>
+            <td>63.92</td>
+            <td>14.75</td>
+            <td>0.545</td>
+            <td>0.513</td>
+          </tr>
+          <tr>
+            <th scope="row">MAtCha</th>
+            <td>24.50</td>
+            <td><span class="rank-third">27.10</span></td>
+            <td><span class="rank-third">70.85</span></td>
+            <td>14.77</td>
+            <td>0.560</td>
+            <td><span class="rank-third">0.465</span></td>
+          </tr>
+          <tr>
             <th scope="row">GuidedVD</th>
-            <td><span class="rank-third">43.28</span></td>
-            <td><span class="rank-third">15.95</span></td>
-            <td><span class="rank-third">59.21</span></td>
+            <td>43.28</td>
+            <td>15.95</td>
+            <td>59.21</td>
             <td><span class="rank-third">16.73</span></td>
             <td><span class="rank-second">0.649</span></td>
-            <td><span class="rank-third">0.472</span></td>
+            <td>0.472</td>
           </tr>
           <tr>
             <th scope="row">G4Splat</th>
             <td><span class="rank-second">21.41</span></td>
-            <td><span class="rank-second">26.09</span></td>
-            <td><span class="rank-first">72.04</span></td>
+            <td>26.09</td>
+            <td><span class="rank-second">72.04</span></td>
             <td><span class="rank-second">17.01</span></td>
             <td><span class="rank-third">0.640</span></td>
             <td><span class="rank-second">0.438</span></td>
           </tr>
           <tr>
             <th scope="row">Ours</th>
-            <td><span class="rank-first">18.67</span></td>
-            <td><span class="rank-first">32.41</span></td>
-            <td><span class="rank-second">71.50</span></td>
-            <td><span class="rank-first">18.30</span></td>
-            <td><span class="rank-first">0.676</span></td>
-            <td><span class="rank-first">0.419</span></td>
+            <td><span class="rank-first">18.25</span></td>
+            <td><span class="rank-first">33.27</span></td>
+            <td><span class="rank-first">72.20</span></td>
+            <td><span class="rank-first">18.39</span></td>
+            <td><span class="rank-first">0.678</span></td>
+            <td><span class="rank-first">0.416</span></td>
           </tr>
         </tbody>
         <tbody>
           <tr>
-            <th scope="rowgroup" rowspan="3">Mip-NeRF360 (9)</th>
+            <th scope="rowgroup" rowspan="4">Mip-NeRF360 (9)</th>
+            <th scope="row">MAtCha</th>
+            <td class="metrics-unavailable" rowspan="4" colspan="3">No GT Mesh</td>
+            <td>16.88</td>
+            <td><span class="rank-third">0.456</span></td>
+            <td><span class="rank-second">0.388</span></td>
+          </tr>
+          <tr>
             <th scope="row">GuidedVD</th>
-            <td class="metrics-unavailable" rowspan="3" colspan="3">No GT Mesh</td>
             <td><span class="rank-second">17.46</span></td>
             <td><span class="rank-second">0.462</span></td>
-            <td><span class="rank-second">0.435</span></td>
+            <td><span class="rank-third">0.435</span></td>
           </tr>
           <tr>
             <th scope="row">G4Splat</th>
-            <td><span class="rank-third">16.98</span></td>
+            <td><span class="rank-third">16.99</span></td>
             <td><span class="rank-second">0.462</span></td>
-            <td><span class="rank-third">0.452</span></td>
+            <td>0.452</td>
           </tr>
           <tr>
             <th scope="row">Ours</th>
-            <td><span class="rank-first">18.28</span></td>
-            <td><span class="rank-first">0.494</span></td>
-            <td><span class="rank-first">0.391</span></td>
+            <td><span class="rank-first">18.29</span></td>
+            <td><span class="rank-first">0.493</span></td>
+            <td><span class="rank-first">0.386</span></td>
           </tr>
         </tbody>
       </table>
@@ -362,7 +422,7 @@
 -->
 
 <!-- ===================== INTERACTIVE GAUSSIAN SPLATS ===================== -->
-<section class="section" id="splats">
+<!-- <section class="section" id="splats">
   <div class="container is-max-desktop">
     <h3 class="title is-5 has-text-centered">Interactive Gaussian splats</h3>
     <div class="gs-viewer">
@@ -401,7 +461,7 @@
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ===================== BIBTEX ===================== -->
 <section class="section" id="BibTeX">
