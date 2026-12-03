@@ -1,8 +1,9 @@
 /* GuidedVD project page — custom styles on top of Bulma */
 
-body { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
-/* Korean page: Noto Sans KR (loaded in index.html), as on eunhye0323.github.io; Bulma buttons set their own font, hence .button */
-html[lang="ko"] body, html[lang="ko"] .button { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+/* One font for the whole page in both languages: Noto Sans KR (loaded in index.html), as on eunhye0323.github.io; Bulma's buttons and fields set their own font, hence the list */
+body, button, input, select, textarea, .button { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+/* Body text: the abstract at 18 px */
+.content.has-text-justified p { font-size: 1.125rem; line-height: 1.75; }
 
 html[lang="ko"] .lang-en, html[lang="en"] .lang-ko { display: none; }
 html[lang="ko"] .publication-title, p.lang-ko { word-break: keep-all; overflow-wrap: anywhere; }
@@ -90,7 +91,7 @@ html[lang="en"] .language-switch button[data-lang="en"] {
   display: inline-table;          /* shrink to content so text-align:center on the container centres it */
   margin: 0 auto;
   font-variant-numeric: tabular-nums;
-  font-size: 0.86rem;
+  font-size: 1rem;
   color: #363636;
   background: transparent;
   border-top: 2px solid #363636;
@@ -111,13 +112,13 @@ html[lang="en"] .language-switch button[data-lang="en"] {
   border-bottom: 1px solid #b5b5b5;
 }
 .results-table thead tr:first-child th[colspan] {
-  font-size: 0.92rem;
+  font-size: 1.05rem;
   border-bottom: 1px solid #b5b5b5;
 }
 .results-table thead tr + tr th {                   /* metric names */
   font-weight: 500;
   color: #6b6b6b;
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   border-bottom: 1.5px solid #363636;
 }
 .results-table thead tr:only-child th,
@@ -130,10 +131,12 @@ html[lang="en"] .language-switch button[data-lang="en"] {
   caption-side: bottom;
   padding-top: 0.35rem;
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: #626262;
 }
+/* Desktop: the caption stays on one line and the table widens to it (a table is at least as wide as its caption) */
+@media screen and (min-width: 1024px) { .results-table caption { white-space: nowrap; } }
 .rank-first, .rank-second, .rank-third { color: #242424; padding: 0.05em 0.22em; }
 .rank-first { background: #ffcccc; }
 .rank-second { background: #ffe5cc; }
@@ -141,6 +144,8 @@ html[lang="en"] .language-switch button[data-lang="en"] {
 
 @media screen and (max-width: 768px) {
   .results-table { font-size: 0.72rem; }
+  .results-table thead tr:first-child th[colspan] { font-size: 0.92rem; }
+  .results-table thead tr + tr th { font-size: 0.8rem; }
   .results-table th,
   .results-table td { padding: 0.28em 0.38em; }
 }
@@ -171,7 +176,7 @@ html[lang="en"] .language-switch button[data-lang="en"] {
   position: absolute; top: 8px; z-index: 5;
   background: rgba(0,0,0,0.55); color: #fff;
   padding: 2px 8px; border-radius: 4px;
-  font-size: 0.78rem; font-weight: 600; pointer-events: none;
+  font-size: 0.875rem; font-weight: 600; pointer-events: none;
 }
 .cmp-left { left: 8px; }
 .cmp-right { right: 8px; }
@@ -184,7 +189,7 @@ html[lang="en"] .language-switch button[data-lang="en"] {
   background: #000;
   display: block;
 }
-.video-caption { margin-top: 0.5rem; font-size: 0.85rem; font-weight: 400; color: #6b6b6b; }
+.video-caption { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 400; color: #6b6b6b; }
 
 .footer { padding: 2rem 1.5rem; }
 
@@ -222,7 +227,7 @@ html[lang="en"] .language-switch button[data-lang="en"] {
 .cmp3-label {
   position: absolute; top: 8px; z-index: 5; white-space: nowrap;
   background: rgba(0,0,0,0.55); color: #fff; padding: 2px 8px; border-radius: 4px;
-  font-size: 0.78rem; font-weight: 600; pointer-events: none;
+  font-size: 0.875rem; font-weight: 600; pointer-events: none;
 }
 .cmp3-label--left { left: 8px; }
 .cmp3-label--right { right: 8px; }
@@ -232,6 +237,7 @@ html[lang="en"] .language-switch button[data-lang="en"] {
 /* mode buttons above a single wipe slider */
 .cmp-switch { max-width: 860px; margin: 0 auto; }
 .cmp-tabs { margin-bottom: 0.5rem !important; }
+.cmp-tabs .button.is-small { font-size: 0.875rem; }
 .cmp-tabs .button.is-selected { background: #3273dc; border-color: #3273dc; color: #fff; z-index: 1; }
 .cmp-tabs .button:focus-visible { outline: 2px solid #3273dc; outline-offset: 2px; }
 .cmp-switch--wide { max-width: none; }   /* three-way whole-room sliders keep the full column width */
@@ -241,7 +247,7 @@ html[lang="en"] .language-switch button[data-lang="en"] {
 .section h2.title + h3.title.is-5 { margin-top: 0; }
 .fig-label { text-align: center; font-size: 1rem; font-weight: 600; color: #363636; margin: 1.75rem 0 0.6rem; }
 .fig-label .metric-note { display: block; margin-top: 0.15rem; font-size: 0.82rem; font-weight: 400; color: #6b6b6b; }
-.caption { text-align: center; font-size: 0.92rem; line-height: 1.6; color: #4a4a4a; max-width: 52rem; margin: 0 auto 1.25rem; }
+.caption { text-align: center; font-size: 1rem; line-height: 1.6; color: #4a4a4a; max-width: 52rem; margin: 0 auto 1.25rem; }
 .caption b { color: #363636; }
 .caption.caption--note { font-size: 0.75rem; color: #7a7a7a; }
 
