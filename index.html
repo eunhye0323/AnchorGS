@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    document.documentElement.lang = 'ko';
+    try {
+      if (localStorage.getItem('site-lang') === 'en') document.documentElement.lang = 'en';
+    } catch {
+      // Keep the default language when browser storage is unavailable.
+    }
+  </script>
   <title>WarpinGS: Real-View-Guided Pseudo-View Generation and Supervision for Sparse-View Gaussian Splatting</title>
   <meta name="description" content="WarpinGS keeps the geometry reference of a generative sparse-view reconstruction loop (G4Splat) on the real input views in every round: a non-decaying scale-invariant anchor on the real-view chart depth, and generated-view plane targets traced from planes fitted to real-view points.">
   <meta name="author" content="Eunhye Choi">
@@ -16,6 +24,12 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="./static/images/warping_logo.png">
+
+  <!-- Language toggle font: the same Noto Sans KR file eunhye0323.github.io loads (only the toggle uses it) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <noscript><style>.language-switch { display: none !important; }</style></noscript>
 
   <!-- Bulma + plugins + icons (CDN, no build step needed) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
@@ -35,16 +49,23 @@
 <section class="hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
+      <div class="language-switch" role="group" aria-label="Page language" data-en-aria-label="Page language" data-ko-aria-label="페이지 언어">
+        <button type="button" lang="ko" data-lang="ko">한국어</button>
+        <button type="button" lang="en" data-lang="en">English</button>
+      </div>
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span style="color:#3273dc">WarpinGS</span>:<br>Real-View-Guided Pseudo-View Generation and Supervision for Sparse-View Gaussian Splatting</h1>
-          <h2 class="subtitle is-4">M.S. Thesis Research</h2>
+          <h1 class="title is-1 publication-title">
+            <span lang="en" class="lang-en"><span style="color:#3273dc">WarpinGS</span>:<br>Real-View-Guided Pseudo-View Generation and Supervision for Sparse-View Gaussian Splatting</span>
+            <span lang="ko" class="lang-ko"><span style="color:#3273dc">WarpinGS</span>:<br>관측 영상 기반 가상 시점 생성 및 감독을 활용한 희소 시점 가우시안 스플래팅</span>
+          </h1>
+          <h2 class="subtitle is-4"><span lang="en" class="lang-en">M.S. Thesis Research</span><span lang="ko" class="lang-ko">석사 학위 연구</span></h2>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><a href="https://www.linkedin.com/in/eunhye8348/" target="_blank" rel="noopener">Eunhye Choi</a><sup>1</sup></span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/eunhye8348/" target="_blank" rel="noopener"><span lang="en" class="lang-en">Eunhye Choi</span><span lang="ko" class="lang-ko">최은혜</span></a><sup>1</sup></span>
           </div>
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>School of Computing, KAIST&nbsp;&nbsp;</span>
+            <span class="author-block"><sup>1</sup><span lang="en" class="lang-en">School of Computing, KAIST</span><span lang="ko" class="lang-ko">KAIST 전산학부</span></span>
           </div>
         </div>
       </div>
@@ -55,7 +76,7 @@
 <!-- ===================== TEASER ===================== -->
 <section class="hero teaser">
   <div class="teaser-wide">
-    <img src="./static/images/teaser_replica_scan2_img23.png" alt="Comparison with baselines on Replica scan2, a held-out test view from 5 input views: rendered RGB (top), depth of the extracted mesh (middle) and the shaded mesh (bottom) of 2DGS, MAtCha, GuidedVD, G4Splat, ours and GT, with the window region boxed in red" class="teaser-img">
+    <img src="./static/images/teaser_replica_scan2_img23.png" alt="Comparison with baselines on Replica scan2, a held-out test view from 5 input views: rendered RGB (top), depth of the extracted mesh (middle) and the shaded mesh (bottom) of 2DGS, MAtCha, GuidedVD, G4Splat, ours and GT, with the window region boxed in red" data-ko-alt="입력 영상 5장으로 복원한 Replica scan2의 테스트 시점. 2DGS, MAtCha, GuidedVD, G4Splat, 제안 방법, 기준 데이터의 RGB 렌더링(위), 메시 깊이(가운데), 음영 메시(아래)를 비교합니다. 빨간 상자는 창문 영역을 표시합니다." class="teaser-img">
   </div>
   <div class="container is-max-desktop">
     <div class="hero-body pt-3">
@@ -70,10 +91,16 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
+        <h2 class="title is-3" id="abstract"><span lang="en" class="lang-en">Abstract</span><span lang="ko" class="lang-ko">초록</span></h2>
         <div class="content has-text-justified">
-          <p>
+          <p lang="en" class="lang-en">
             Sparse-view Gaussian splatting struggles to reconstruct the geometry and appearance of surfaces that are insufficiently observed in the input views. Recent methods address this limitation by using synthesized pseudo-views as additional supervision. However, generative models for view synthesis often fail to consistently follow their conditioning inputs. As a result, they may alter content already observed in the real input views, hallucinate objects or background details, or depict the same structure inconsistently across viewpoints. These errors can degrade the quality of synthesized views and affect the optimization when the synthesized views are used for supervision. Using these depth estimates to initialize gaussians can place them at incorrect locations, while reusing the estimates for depth supervision during optimization can reinforce the resulting geometric errors and degrade both rendering and surface reconstruction quality. To address these issues, we propose <b>WarPinGS</b>, which guides pseudo-view synthesis by warping the real input images into each target view. During synthesis, we preserves observed regions covered by the warped inputs and generates content only in unobserved areas, mitigating hallucinations and improving cross-view consistency for more accurate supervision.
+          </p>
+          <p lang="ko" class="lang-ko">
+            소수의 시점에서 촬영한 영상으로 가우시안 스플래팅을 학습하면, 관측이 부족한 표면의 형상과 외관을 복원하기 어렵습니다. 최근 연구에서는 이를 보완하기 위해 합성한 가상 시점 영상을 추가 학습 신호로 사용합니다.
+            그러나 생성 모델이 입력 조건을 일관되게 따르지 못하면, 실제 사진에 보이는 내용을 바꾸거나 장면에 없는 물체와 배경을 만들어 내기도 합니다. 같은 구조를 시점마다 다르게 표현하기도 합니다.
+            이러한 오류는 합성 영상의 품질을 떨어뜨리고, 그 영상을 학습에 사용할 때 최적화에도 영향을 줍니다. 합성 영상에서 잘못 추정한 깊이로 가우시안을 초기화하면 가우시안이 실제 표면에서 벗어난 위치에 놓일 수 있습니다. 최적화 과정에서 같은 깊이를 학습 목표로 다시 사용하면 기하 오차가 강화되어 렌더링과 표면 복원의 품질이 함께 저하될 수 있습니다.
+            이 문제를 해결하기 위해 <b>WarPinGS</b>는 실제 입력 영상을 각 목표 시점으로 워핑해 가상 시점 생성을 유도합니다. 워핑된 입력 영상이 덮는 관측 영역은 보존하고 미관측 영역만 새로 합성합니다. 이를 통해 장면에 없는 내용의 생성을 줄이고 시점 간 일관성을 높여 더 정확한 학습 신호를 얻습니다.
           </p>
         </div>
       </div>
@@ -82,12 +109,12 @@
 </section>
 
 <!-- ===================== METHOD ===================== -->
-<section class="section">
+<!-- <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Method</h2>
-        <div class="content has-text-justified">
+        <div class="content has-text-justified"> -->
           <!-- <p>
             We back-project target pixels into 3D using depth rendered from the initial Gaussian reconstruction and reproject the resulting points into the input views.
             For each input view, we compute a visibility mask by thresholding the relative error between each point's projected depth and the depth rendered at the corresponding pixel.
@@ -137,27 +164,34 @@
 <!-- ===================== QUANTITATIVE RESULTS ===================== -->
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" id="quantitative-results">Quantitative Results</h2>
-    <p class="caption" id="rank-legend">For each dataset and metric, we highlight top-3 results as<span class="rank-first">first</span>, <span class="rank-second">second</span> and <span class="rank-third">third</span>.</p>
+    <h2 class="title is-3 has-text-centered" id="quantitative-results">
+      <span lang="en" class="lang-en">Quantitative Results</span>
+      <span lang="ko" class="lang-ko">정량 결과</span>
+    </h2>
+    <p class="caption" id="rank-legend">
+      <span lang="en" class="lang-en">For each dataset and metric, we highlight top-3 results as <span class="rank-first">first</span>, <span class="rank-second">second</span> and <span class="rank-third">third</span>.</span>
+      <span lang="ko" class="lang-ko">각 데이터셋과 평가 지표에서 <span class="rank-first">1위</span>, <span class="rank-second">2위</span>, <span class="rank-third">3위</span>에 해당하는 결과를 색으로 표시했습니다.</span>
+    </p>
     <div class="table-container">
       <table class="table results-table" aria-labelledby="quantitative-results" aria-describedby="rank-legend results-note">
         <caption id="results-note">
-        We follow the experimental setup of Ni et al. (2026), using the same datasets, train-test split, and metrics for the 5-view and 9-view settings.
+          <span lang="en" class="lang-en">We follow the experimental setup of Ni et al. (2026), using the same datasets, train-test split, and metrics for the 5-view and 9-view settings.</span>
+          <span lang="ko" class="lang-ko">입력 시점이 5개 또는 9개인 실험에는 Ni 등(2026)과 동일한 데이터셋, 학습·테스트 분할 및 평가 지표를 사용했습니다.</span>
         </caption>
         <colgroup span="2"></colgroup>
         <colgroup span="3"></colgroup>
         <colgroup span="3"></colgroup>
         <thead>
           <tr>
-            <th scope="col" rowspan="2">Dataset<br>(# of Scenes)</th>
-            <th scope="col" rowspan="2">Method</th>
-            <th scope="colgroup" colspan="3">Reconstruction</th>
-            <th scope="colgroup" colspan="3">Rendering</th>
+            <th scope="col" rowspan="2"><span lang="en" class="lang-en">Dataset<br>(# of Scenes)</span><span lang="ko" class="lang-ko">데이터셋<br>(장면 수)</span></th>
+            <th scope="col" rowspan="2"><span lang="en" class="lang-en">Method</span><span lang="ko" class="lang-ko">방법</span></th>
+            <th scope="colgroup" colspan="3"><span lang="en" class="lang-en">Reconstruction</span><span lang="ko" class="lang-ko">3D 복원</span></th>
+            <th scope="colgroup" colspan="3"><span lang="en" class="lang-en">Rendering</span><span lang="ko" class="lang-ko">렌더링</span></th>
           </tr>
           <tr>
-            <th scope="col" title="Chamfer Distance (cm)">CD &darr;</th>
-            <th scope="col" title="F-Score within 5 cm (%)">F-Score &uarr;</th>
-            <th scope="col" title="Normal Consistency (%)">NC &uarr;</th>
+            <th scope="col" title="Chamfer Distance (cm)" data-en-title="Chamfer Distance (cm)" data-ko-title="챔퍼 거리 (cm)">CD &darr;</th>
+            <th scope="col" title="F-Score within 5 cm (%)" data-en-title="F-Score within 5 cm (%)" data-ko-title="5cm 이내의 F-점수 (%)">F-Score &uarr;</th>
+            <th scope="col" title="Normal Consistency (%)" data-en-title="Normal Consistency (%)" data-ko-title="법선 일관성 (%)">NC &uarr;</th>
             <th scope="col">PSNR &uarr;</th>
             <th scope="col">SSIM &uarr;</th>
             <th scope="col">LPIPS &darr;</th>
@@ -202,7 +236,7 @@
             <td><span class="rank-second">0.192</span></td>
           </tr>
           <tr>
-            <th scope="row">Ours</th>
+            <th scope="row"><span lang="en" class="lang-en">Ours</span><span lang="ko" class="lang-ko">제안 방법</span></th>
             <td><span class="rank-first">5.47</span></td>
             <td><span class="rank-first">70.20</span></td>
             <td><span class="rank-first">85.41</span></td>
@@ -250,7 +284,7 @@
             <td><span class="rank-second">0.303</span></td>
           </tr>
           <tr>
-            <th scope="row">Ours</th>
+            <th scope="row"><span lang="en" class="lang-en">Ours</span><span lang="ko" class="lang-ko">제안 방법</span></th>
             <td><span class="rank-first">6.11</span></td>
             <td><span class="rank-first">70.57</span></td>
             <td><span class="rank-first">77.59</span></td>
@@ -298,7 +332,7 @@
             <td><span class="rank-second">0.438</span></td>
           </tr>
           <tr>
-            <th scope="row">Ours</th>
+            <th scope="row"><span lang="en" class="lang-en">Ours</span><span lang="ko" class="lang-ko">제안 방법</span></th>
             <td><span class="rank-first">18.25</span></td>
             <td><span class="rank-first">33.27</span></td>
             <td><span class="rank-first">72.20</span></td>
@@ -311,7 +345,7 @@
           <tr>
             <th scope="rowgroup" rowspan="4">Mip-NeRF360 (9)</th>
             <th scope="row">MAtCha</th>
-            <td class="metrics-unavailable" rowspan="4" colspan="3">No GT Mesh</td>
+            <td class="metrics-unavailable" rowspan="4" colspan="3"><span lang="en" class="lang-en">No GT Mesh</span><span lang="ko" class="lang-ko">정답 메시 없음</span></td>
             <td>16.88</td>
             <td><span class="rank-third">0.456</span></td>
             <td><span class="rank-second">0.388</span></td>
@@ -329,7 +363,7 @@
             <td>0.452</td>
           </tr>
           <tr>
-            <th scope="row">Ours</th>
+            <th scope="row"><span lang="en" class="lang-en">Ours</span><span lang="ko" class="lang-ko">제안 방법</span></th>
             <td><span class="rank-first">18.29</span></td>
             <td><span class="rank-first">0.493</span></td>
             <td><span class="rank-first">0.386</span></td>
@@ -343,7 +377,9 @@
 <!-- ===================== QUALITATIVE RESULTS ===================== -->
 <section class="section" id="videos">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+    <h2 class="title is-3 has-text-centered">
+      <span lang="en" class="lang-en">Qualitative Results</span><span lang="ko" class="lang-ko">정성적 결과</span>
+    </h2>
     <!--
     <h3 class="title is-5 has-text-centered">Replica scan1 (5 input views)</h3>
       <div class="cmp-switch">
@@ -356,27 +392,35 @@
         <p class="has-text-centered video-caption"></p>
       </div>
     -->
-    <h3 class="title is-5 has-text-centered">Mip-NeRF 360 (9 input views)</h3>
+    <h3 class="title is-5 has-text-centered">
+      <span lang="en" class="lang-en">Mip-NeRF 360 (9 input views)</span><span lang="ko" class="lang-ko">Mip-NeRF 360 (입력 시점 9개)</span>
+    </h3>
       <div class="cmp-switch">
-        <div class="buttons has-addons is-centered cmp-tabs" role="group" aria-label="Choose the Mip-NeRF 360 scene">
-          <button type="button" class="button is-small is-selected" aria-pressed="true" data-src="./static/videos/realigngs/mipnerf360_bicycle_gvd_g4_ours.mp4">Bicycle</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_flowers_gvd_g4_ours.mp4">Flowers</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_garden_gvd_g4_ours.mp4">Garden</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_stump_gvd_g4_ours.mp4">Stump</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_treehill_gvd_g4_ours.mp4">Treehill</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_bonsai_gvd_g4_ours.mp4">Bonsai</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_counter_gvd_g4_ours.mp4">Counter</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_kitchen_gvd_g4_ours.mp4">Kitchen</button>
-          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_room_gvd_g4_ours.mp4">Room</button>
+        <div class="buttons has-addons is-centered cmp-tabs" role="group" aria-label="Choose the Mip-NeRF 360 scene"
+             data-en-aria-label="Choose the Mip-NeRF 360 scene" data-ko-aria-label="Mip-NeRF 360 장면 선택">
+          <button type="button" class="button is-small is-selected" aria-pressed="true" data-src="./static/videos/realigngs/mipnerf360_bicycle_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Bicycle</span><span lang="ko" class="lang-ko">자전거</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_flowers_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Flowers</span><span lang="ko" class="lang-ko">꽃</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_garden_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Garden</span><span lang="ko" class="lang-ko">정원</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_stump_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Stump</span><span lang="ko" class="lang-ko">그루터기</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_treehill_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Treehill</span><span lang="ko" class="lang-ko">나무 언덕</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_bonsai_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Bonsai</span><span lang="ko" class="lang-ko">분재</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_counter_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Counter</span><span lang="ko" class="lang-ko">조리대</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_kitchen_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Kitchen</span><span lang="ko" class="lang-ko">주방</span></button>
+          <button type="button" class="button is-small" aria-pressed="false" data-src="./static/videos/realigngs/mipnerf360_room_gvd_g4_ours.mp4"><span lang="en" class="lang-en">Room</span><span lang="ko" class="lang-ko">방</span></button>
         </div>
         <div class="video-compare3 video-compare3--natural">
           <video class="video" loop muted playsinline preload="none"><source src="./static/videos/realigngs/mipnerf360_bicycle_gvd_g4_ours.mp4" type="video/mp4"></video>
           <canvas class="videoMerge3" width="960" height="638"></canvas>
-          <span class="cmp3-label cmp3-label--left">GuidedVD</span><span class="cmp3-label cmp3-label--middle">G4Splat</span><span class="cmp3-label cmp3-label--right">Ours</span>
-          <button type="button" class="cmp3-handle" data-handle="left" aria-label="Move the GuidedVD / G4Splat boundary"></button>
-          <button type="button" class="cmp3-handle" data-handle="right" aria-label="Move the G4Splat / Ours boundary"></button>
+          <span class="cmp3-label cmp3-label--left">GuidedVD</span><span class="cmp3-label cmp3-label--middle">G4Splat</span><span class="cmp3-label cmp3-label--right"><span lang="en" class="lang-en">Ours</span><span lang="ko" class="lang-ko">제안 방법</span></span>
+          <button type="button" class="cmp3-handle" data-handle="left" aria-label="Move the GuidedVD / G4Splat boundary"
+                  data-en-aria-label="Move the GuidedVD / G4Splat boundary" data-ko-aria-label="GuidedVD와 G4Splat 사이의 경계선 이동"></button>
+          <button type="button" class="cmp3-handle" data-handle="right" aria-label="Move the G4Splat / Ours boundary"
+                  data-en-aria-label="Move the G4Splat / Ours boundary" data-ko-aria-label="G4Splat과 제안 방법 사이의 경계선 이동"></button>
         </div>
-        <p class="has-text-centered video-caption">Drag the two handles, or press on the video, to move the boundaries.</p>
+        <p class="has-text-centered video-caption">
+          <span lang="en" class="lang-en">Drag the two handles, or press on the video, to move the boundaries.</span>
+          <span lang="ko" class="lang-ko">두 경계선의 손잡이를 끌거나 영상 위를 눌러 비교 영역을 조절하세요.</span>
+        </p>
       </div>
   </div>
 </section>
@@ -469,7 +513,7 @@
 <!-- ===================== BIBTEX ===================== -->
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
-    <h2 class="title is-3">BibTeX</h2>
+    <h2 class="title is-3"><span lang="en" class="lang-en">BibTeX</span><span lang="ko" class="lang-ko">인용 정보 (BibTeX)</span></h2>
     <pre><code>@misc{choi2026anchorgs,
   title   = {WarPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting},
   author  = {Choi, Eunhye},
@@ -485,14 +529,21 @@
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content has-text-centered">
-          <p>
+          <p lang="en" class="lang-en">
             This website is licensed under a
             <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
           </p>
-          <p>
+          <p lang="ko" class="lang-ko">
+            이 웹사이트에는 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0 국제 라이선스</a>가 적용됩니다.
+          </p>
+          <p lang="en" class="lang-en">
             This page was built using the
             <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>,
             which was adopted from the <a href="https://nerfies.github.io">Nerfies</a> project page.
+          </p>
+          <p lang="ko" class="lang-ko">
+            이 페이지는 <a href="https://nerfies.github.io">Nerfies</a> 프로젝트 페이지를 바탕으로 만든
+            <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>을 사용했습니다.
           </p>
         </div>
       </div>
@@ -501,6 +552,7 @@
 </footer>
 
 <!-- ===================== SCRIPTS ===================== -->
+<script src="./static/js/language.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.5/dist/js/bulma-slider.min.js"></script>
 <script src="./static/js/video_comparison.js"></script>
