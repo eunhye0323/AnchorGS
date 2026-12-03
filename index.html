@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/png" href="./static/images/anchor_logo.png">
+  <link rel="icon" type="image/png" href="./static/images/warping_logo.png">
 
   <!-- Bulma + plugins + icons (CDN, no build step needed) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
@@ -73,8 +73,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Sparse-view Gaussian splatting struggles to reconstruct the geometry and appearance of surfaces that are insufficiently observed in the input views. Recent methods address this limitation by using pseudo-views synthesized by generative models as additional supervision. However, these pseudo-views may contain objects or background elements absent from the scene, or they may depict the same structure inconsistently across viewpoints. Such errors can degrade the visual quality of synthesized views and affect the depth estimates derived from them. Using these estimates for Gaussian initialization can place Gaussians at incorrect locations, and using the same estimates for depth supervision can reinforce the resulting geometric errors during optimization.
-            We propose <b>WarPinGS</b>, a method that guides novel-view synthesis using real input view guidance and reconstructs surfaces by selecting, at the pixel level, which depth estimates from the synthesized views to use for Gaussian initialization and optimization.
+            Sparse-view Gaussian splatting struggles to reconstruct the geometry and appearance of surfaces that are insufficiently observed in the input views. Recent methods address this limitation by using synthesized pseudo-views as additional supervision. However, generative models for view synthesis often fail to consistently follow their conditioning inputs. As a result, they may alter content already observed in the real input views, hallucinate objects or background details, or depict the same structure inconsistently across viewpoints. These errors can degrade the quality of synthesized views and affect the optimization when the synthesized views are used for supervision. Using these depth estimates to initialize gaussians can place them at incorrect locations, while reusing the estimates for depth supervision during optimization can reinforce the resulting geometric errors and degrade both rendering and surface reconstruction quality. To address these issues, we propose <b>WarPinGS</b>, which guides pseudo-view synthesis by warping the real input images into each target view. During synthesis, we preserves observed regions covered by the warped inputs and generates content only in unobserved areas, mitigating hallucinations and improving cross-view consistency for more accurate supervision.
           </p>
         </div>
       </div>
@@ -83,16 +82,20 @@
 </section>
 
 <!-- ===================== METHOD ===================== -->
-<!-- <section class="section">
+<section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Method</h2>
         <div class="content has-text-justified">
-          <p>
-            WarPinGS builds on G4Splat's pipeline of Gaussian optimization and view generation. 
-          </p>
-
+          <!-- <p>
+            We back-project target pixels into 3D using depth rendered from the initial Gaussian reconstruction and reproject the resulting points into the input views.
+            For each input view, we compute a visibility mask by thresholding the relative error between each point's projected depth and the depth rendered at the corresponding pixel.
+            We composite the visible regions of the warped images into a partial target-view guide, blending them where they overlap.
+            During denoising, we preserve latent pixels fully covered by this guide to the corresponding guide latents at the current noise level, while the model synthesizes the remaining regions.
+            We then select reliable depth estimates from the synthesized views at the pixel level to initialize new Gaussians in poorly observed regions and to supervise depth during optimization.
+          </p> -->
+<!-- 
           <h4 class="title is-5 mt-5">1. Persistent real-view depth supervision</h4>
           <p>
             G4Splat progressively reduces the weight of its depth loss on real views. WarPinGS instead applies a constant-weight, scale-invariant log-depth loss to the chart depth before plane refinement:
@@ -124,22 +127,22 @@
           </ul>
           <p>
             Other pixels retain G4Splat's depth targets. Generated-view normal and curvature priors and depth-order targets remain unchanged. Anchored targets are recomputed before each round that includes generated views, using the current plane groups and the fixed real-view chart depths.
-          </p>
+          </p> -->
         </div>
       </div>
     </div>
   </div>
-</section> -->
+</section>
 
 <!-- ===================== QUANTITATIVE RESULTS ===================== -->
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered" id="quantitative-results">Quantitative Results</h2>
-    <p class="caption" id="rank-legend">Top three results per dataset and metric: <span class="rank-first">first</span>, <span class="rank-second">second</span> and <span class="rank-third">third</span>.</p>
+    <p class="caption" id="rank-legend">For each dataset and metric, we highlight top-3 results as<span class="rank-first">first</span>, <span class="rank-second">second</span> and <span class="rank-third">third</span>.</p>
     <div class="table-container">
       <table class="table results-table" aria-labelledby="quantitative-results" aria-describedby="rank-legend results-note">
         <caption id="results-note">
-        We follow the experimental setup of Ni et al. (2026), using the same datasets and metrics for the 5-view and 9-view settings.
+        We follow the experimental setup of Ni et al. (2026), using the same datasets, train-test split, and metrics for the 5-view and 9-view settings.
         </caption>
         <colgroup span="2"></colgroup>
         <colgroup span="3"></colgroup>
