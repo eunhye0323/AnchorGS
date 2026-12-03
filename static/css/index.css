@@ -1,6 +1,8 @@
 /* GuidedVD project page — custom styles on top of Bulma */
 
 body { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
+/* Korean page: Noto Sans KR (loaded in index.html), as on eunhye0323.github.io; Bulma buttons set their own font, hence .button */
+html[lang="ko"] body, html[lang="ko"] .button { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
 
 html[lang="ko"] .lang-en, html[lang="en"] .lang-ko { display: none; }
 html[lang="ko"] .publication-title, p.lang-ko { word-break: keep-all; overflow-wrap: anywhere; }

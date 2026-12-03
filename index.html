@@ -25,7 +25,7 @@
 
   <link rel="icon" type="image/png" href="./static/images/warping_logo.png">
 
-  <!-- Language toggle font: the same Noto Sans KR file eunhye0323.github.io loads (only the toggle uses it) -->
+  <!-- Noto Sans KR, the same file eunhye0323.github.io loads: the language toggle and the Korean page use it -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -97,10 +97,7 @@
             Sparse-view Gaussian splatting struggles to reconstruct the geometry and appearance of surfaces that are insufficiently observed in the input views. Recent methods address this limitation by using synthesized pseudo-views as additional supervision. However, generative models for view synthesis often fail to consistently follow their conditioning inputs. As a result, they may alter content already observed in the real input views, hallucinate objects or background details, or depict the same structure inconsistently across viewpoints. These errors can degrade the quality of synthesized views and affect the optimization when the synthesized views are used for supervision. Using these depth estimates to initialize gaussians can place them at incorrect locations, while reusing the estimates for depth supervision during optimization can reinforce the resulting geometric errors and degrade both rendering and surface reconstruction quality. To address these issues, we propose <b>WarPinGS</b>, which guides pseudo-view synthesis by warping the real input images into each target view. During synthesis, we preserves observed regions covered by the warped inputs and generates content only in unobserved areas, mitigating hallucinations and improving cross-view consistency for more accurate supervision.
           </p>
           <p lang="ko" class="lang-ko">
-            소수의 시점에서 촬영한 영상으로 가우시안 스플래팅을 학습하면, 관측이 부족한 표면의 형상과 외관을 복원하기 어렵습니다. 최근 연구에서는 이를 보완하기 위해 합성한 가상 시점 영상을 추가 학습 신호로 사용합니다.
-            그러나 생성 모델이 입력 조건을 일관되게 따르지 못하면, 실제 사진에 보이는 내용을 바꾸거나 장면에 없는 물체와 배경을 만들어 내기도 합니다. 같은 구조를 시점마다 다르게 표현하기도 합니다.
-            이러한 오류는 합성 영상의 품질을 떨어뜨리고, 그 영상을 학습에 사용할 때 최적화에도 영향을 줍니다. 합성 영상에서 잘못 추정한 깊이로 가우시안을 초기화하면 가우시안이 실제 표면에서 벗어난 위치에 놓일 수 있습니다. 최적화 과정에서 같은 깊이를 학습 목표로 다시 사용하면 기하 오차가 강화되어 렌더링과 표면 복원의 품질이 함께 저하될 수 있습니다.
-            이 문제를 해결하기 위해 <b>WarPinGS</b>는 실제 입력 영상을 각 목표 시점으로 워핑해 가상 시점 생성을 유도합니다. 워핑된 입력 영상이 덮는 관측 영역은 보존하고 미관측 영역만 새로 합성합니다. 이를 통해 장면에 없는 내용의 생성을 줄이고 시점 간 일관성을 높여 더 정확한 학습 신호를 얻습니다.
+            희소 시점 환경에서의 가우시안 스플래팅은 제한된 입력 시점만으로 관측되지 않거나 가려진 영역의 외형과 기하 구조를 충분히 추정하기 어려워, 객체 경계가 무너지거나 서로 다른 객체와 배경의 형상이 뒤섞이는 한계가 있습니다. 이를 보완하기 위해 최근에는 생성 모델이 합성한 새로운 시점의 이미지를 가우시안 스플래팅 최적화의 추가적인 감독 신호로 활용하는 연구가 이루어지고 있습니다. 그러나 새로운 시점 합성을 위한 생성 모델은 입력 조건을 일관되게 따르지 못해 실제 입력 시점에서 이미 관측된 영역까지 변형하거나, 존재하지 않는 객체와 배경의 세부 요소를 생성하며, 동일한 구조를 시점마다 일관되게 표현하지 못하는 문제가 있습니다. 이러한 오류는 합성된 시점의 품질을 낮출 뿐만 아니라, 이를 학습에 활용할 경우 기하학적 오류를 심화시켜 최종 렌더링 및 표면 재구성 성능을 저하시킵니다. 이를 해결하기 위해 본 연구에서는 실제 입력 이미지를 목표 시점으로 워핑한 결과를 기반으로 가상 시점을 합성하는 방법을 제안합니다. 합성 과정에서 워핑된 입력이 포함하는 관측 영역은 보존하고 미관측 영역에 대해서만 새로운 내용을 생성함으로써, 환각 현상을 완화하고 시점 간 일관성을 높여 정확한 학습 감독을 제공합니다.
           </p>
         </div>
       </div>
@@ -176,7 +173,7 @@
       <table class="table results-table" aria-labelledby="quantitative-results" aria-describedby="rank-legend results-note">
         <caption id="results-note">
           <span lang="en" class="lang-en">We follow the experimental setup of Ni et al. (2026), using the same datasets, train-test split, and metrics for the 5-view and 9-view settings.</span>
-          <span lang="ko" class="lang-ko">입력 시점이 5개 또는 9개인 실험에는 Ni 등(2026)과 동일한 데이터셋, 학습·테스트 분할 및 평가 지표를 사용했습니다.</span>
+          <span lang="ko" class="lang-ko">입력 시점이 5개 또는 9개인 실험에는 Ni 등(2026)과 동일한 데이터셋, 학습-테스트 분할 및 평가 지표를 사용했습니다.</span>
         </caption>
         <colgroup span="2"></colgroup>
         <colgroup span="3"></colgroup>
@@ -418,7 +415,7 @@
                   data-en-aria-label="Move the G4Splat / Ours boundary" data-ko-aria-label="G4Splat과 제안 방법 사이의 경계선 이동"></button>
         </div>
         <p class="has-text-centered video-caption">
-          <span lang="en" class="lang-en">Drag the two handles, or press on the video, to move the boundaries.</span>
+          <span lang="en" class="lang-en">Drag the two handles, or press on the video to move the boundaries.</span>
           <span lang="ko" class="lang-ko">두 경계선의 손잡이를 끌거나 영상 위를 눌러 비교 영역을 조절하세요.</span>
         </p>
       </div>
@@ -514,7 +511,7 @@
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title is-3"><span lang="en" class="lang-en">BibTeX</span><span lang="ko" class="lang-ko">인용 정보 (BibTeX)</span></h2>
-    <pre><code>@misc{choi2026anchorgs,
+    <pre><code>@misc{choi2026warpings,
   title   = {WarPinGS: Observation-Guided Pseudo-View Generation and Selective Depth Supervision for Sparse-View Gaussian Splatting},
   author  = {Choi, Eunhye},
   year    = {2026},
